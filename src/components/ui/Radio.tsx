@@ -6,13 +6,14 @@ type RadioOption = {
 };
 
 type Props = {
+  active?: boolean;
   options: RadioOption[];
   value: string;
   onChange: (value: string) => void;
   name: string;
 };
 
-export default function Radio({ options, value, onChange, name }: Props) {
+export default function Radio({ active=true, options, value, onChange, name }: Props) {
   return (
     <div className="radio-group">
       {options.map((option) => (
@@ -26,7 +27,7 @@ export default function Radio({ options, value, onChange, name }: Props) {
             name={name}
             value={option.value}
             checked={value === option.value}
-            onChange={() => onChange(option.value)}
+            onChange={() => active ? onChange(option.value) : null}
           />
           <span className="radio-option__label">{option.label}</span>
         </label>

@@ -20,7 +20,7 @@ type Props = {
 export default function TestIntro({ setStartTest }: Props) {
   const navigate = useNavigate();
 
-  const topicList = TOPICS.map((x) => <Badge>{x}</Badge>);
+  const topicList = TOPICS.map((x, index) => <Badge key={index}>{x}</Badge>);
 
   return (
     <Card

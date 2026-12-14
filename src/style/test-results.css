@@ -3,6 +3,7 @@
   flex-direction: column;
   align-items: center;
   gap: var(--space-xl);
+  padding: var(--space-xl) 0;
 }
 .test-results .card {
   width: 92.5vw;
